@@ -1,0 +1,186 @@
+:root {
+  --bg: #0f1115;
+  --paneel: #1a1e26;
+  --paneel-licht: #232936;
+  --rand: #323a4a;
+  --tekst: #eef1f6;
+  --tekst-zacht: #9aa3b5;
+  --accent: #f5a623;
+  --accent-donker: #c4841a;
+  --groen: #2ecc71;
+  --oranje: #f39c12;
+  --rood: #e74c3c;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--tekst);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  min-height: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+h1, h2, h3 { line-height: 1.25; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.paneel {
+  background: var(--paneel);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #14100a;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.knop:hover { background: var(--accent-donker); }
+.knop:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.knop--secundair {
+  background: var(--paneel-licht);
+  color: var(--tekst);
+  border: 1px solid var(--rand);
+}
+.knop--secundair:hover { background: var(--rand); }
+
+.knop--gevaar { background: var(--rood); color: #fff; }
+.knop--gevaar:hover { background: #b93c2e; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  background: var(--paneel-licht);
+  color: var(--tekst);
+  font-size: 1rem;
+}
+textarea { min-height: 70px; }
+label { display: block; font-size: 0.85rem; color: var(--tekst-zacht); margin-bottom: 0.25rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rand); }
+th { color: var(--tekst-zacht); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--paneel-licht);
+  border: 1px solid var(--rand);
+  font-size: 0.8rem;
+  color: var(--tekst-zacht);
+}
+
+.score-groen { color: var(--groen); }
+.score-oranje { color: var(--oranje); }
+.score-rood { color: var(--rood); }
+
+.fout { color: var(--rood); font-size: 0.9rem; }
+.zacht { color: var(--tekst-zacht); }
+
+.rij { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.kolom { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* Organisator tab-navigatie */
+.tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; margin: 1rem 0; }
+.tabs a {
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  color: var(--tekst-zacht);
+  font-weight: 500;
+}
+.tabs a.actief, .tabs a:hover { background: var(--paneel-licht); color: var(--tekst); }
+
+/* Scorekeeper: grote raakvlakken (min. 56px) */
+.telknop {
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  border-radius: 14px;
+  border: 1px solid var(--rand);
+  background: var(--paneel-licht);
+  color: var(--tekst);
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.telknop:active { background: var(--rand); }
+.telknop:disabled { opacity: 0.35; }
+
+.score-cijfer {
+  width: 56px;
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.speler-rij {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rand);
+}
+.speler-rij:last-child { border-bottom: none; }
+.speler-naam {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.foto-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.6rem;
+}
+.foto-raster img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0.85rem; }
+  .paneel { padding: 0.9rem; }
+}
